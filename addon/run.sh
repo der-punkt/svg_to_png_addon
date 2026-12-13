@@ -41,20 +41,21 @@ else
         exit 1
     fi
 
-    # Set correct permissions
-    if chmod -R 644 "$CUSTOM_COMPONENT_PATH"; then
-        echo "✅ Set correct permissions on $CUSTOM_COMPONENT_PATH"
-    else
-        echo "❌ Failed to set permissions on $CUSTOM_COMPONENT_PATH"
-        exit 1
-    fi
-
     # Save the current version
     echo "$ADDON_VERSION" > "$VERSION_FILE"
     echo "✅ Version updated to $ADDON_VERSION"
 
     # Reminder to restart Home Assistant
     echo "🔄 Please restart Home Assistant for the changes to take effect!"
+fi
+
+# Repair permissions on every start, including already installed integrations.
+if find "$CUSTOM_COMPONENT_PATH" -type d -exec chmod 755 {} + &&
+   find "$CUSTOM_COMPONENT_PATH" -type f -exec chmod 644 {} +; then
+    echo "✅ Set correct permissions on $CUSTOM_COMPONENT_PATH"
+else
+    echo "❌ Failed to set permissions on $CUSTOM_COMPONENT_PATH"
+    exit 1
 fi
 
 echo "🌐 Starting the Flask app..."
