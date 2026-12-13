@@ -11,6 +11,7 @@ RUN apk add --no-cache \
 
 # Copy the conversion script
 COPY convert.py /convert.py
+COPY svg_compat.py /svg_compat.py
 RUN chmod +x /convert.py
 
 # Copy starting script

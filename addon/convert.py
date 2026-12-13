@@ -25,6 +25,7 @@ import cairosvg
 import os
 import logging
 from flask import Flask, request, jsonify
+from svg_compat import normalize_svg
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -50,7 +51,7 @@ def convert_file_obj(file_obj):
     """
 
     try:
-        png_data = cairosvg.svg2png(file_obj=file_obj)
+        png_data = cairosvg.svg2png(file_obj=normalize_svg(file_obj))
         logger.info("Conversion successful")
         return png_data
     except Exception as e:
